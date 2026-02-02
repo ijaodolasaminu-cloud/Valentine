@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#ffe6eb;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  text-align:center;
+  max-width:420px;
+}
+button{
+  padding:12px 20px;
+  margin:10px;
+  font-size:16px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+#yes{background:#ff4d6d;color:white;}
+#no{
+  background:#ccc;
+  position:absolute;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <p><b>Francess,</b></p>
+  <p>
+    I know it’s only two weeks since we met, but the quality of our conversations
+    and the connection we’ve shared have really stood out to me.
+  </p>
+  <p>
+    Your calmness, sweetness, understanding, that pretty smile and beautiful,
+    cute face — everything I’ve seen so far has genuinely charmed me.
+  </p>
+  <p>
+    And for the first time in my life, I find myself wanting to ask a girl this
+    simple question…
+  </p>
+
+  <h3>Will you be my Valentine? 💘</h3>
+
+  <button id="yes" onclick="yes()">YES</button>
+  <button id="no">NO</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+function moveNo(){
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function yes(){
+  document.body.innerHTML = `
+    <div class="card">
+      <p><b>Wetin sweet pass Francess?</b><br>Nothing again. Diabetes 😂</p>
+      <p>You’re slowly becoming my safe space and my favourite non-family person to talk to.</p>
+      <p>I’m genuinely liking you more as the days go by.</p>
+      <p>Thank you for saying yes, Francess ❤️<br>Can’t wait for February 14.</p>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
